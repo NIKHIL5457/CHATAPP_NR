@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meetapp - Chat Application</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <section class="chat__section">
+        <div class="brand">
+            <div class="user-count">
+                <i class="fas fa-users"></i>
+                <span id="userCount">1</span> online
+            </div>
+            <div class="brand-content">
+              
+                <h1>Meetapp</h1>
+            </div>
+        </div>
+        
+        <div class="chat-container">
+            <!-- Online users sidebar -->
+            <div class="sidebar">
+                <h3><i class="fas fa-user-friends"></i> Online Users</h3>
+                <div id="onlineUsers">
+                    <!-- Users will be listed here -->
+                </div>
+            </div>
+            
+            <!-- Main chat area -->
+            <div class="main-chat">
+                <div class="message__area">
+                    <!-- Messages will appear here -->
+                </div>
+                <div>
+                    <textarea 
+                        id="textarea" 
+                        cols="30" 
+                        rows="1" 
+                        placeholder="Type your message here..."
+                        onkeydown="if(event.keyCode===13 && !event.shiftKey) {event.preventDefault(); if(this.value.trim()) {this.dispatchEvent(new Event('keyup'));}}"
+                    ></textarea>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/client.js"></script>
+</body>
+</html>
